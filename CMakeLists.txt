@@ -25,7 +25,7 @@ juce_add_plugin(BlantoWave
 juce_add_binary_data(BlantoAssets SOURCES Assets/Serif.ttf Assets/SerifItalic.ttf Assets/Mono.ttf Assets/MonoMedium.ttf)
 set_target_properties(BlantoAssets PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
-set(SRC Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+set(SRC PluginProcessor.cpp PluginEditor.cpp)
 target_sources(BlantoWave PRIVATE ${SRC})
 target_compile_definitions(BlantoWave PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(BlantoWave PRIVATE BlantoAssets juce::juce_audio_utils juce::juce_dsp
