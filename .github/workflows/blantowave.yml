@@ -1,0 +1,25 @@
+name: Build Blanto Wave
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projekt megkeresese
+        shell: bash
+        run: |
+          if [ -f BlantoWave.zip ]; then 7z x -y BlantoWave.zip -ounzipped; fi
+          F=$(grep -rl "project(BlantoWave" --include=CMakeLists.txt . | head -n 1)
+          if [ -z "$F" ]; then echo "Nincs meg a BlantoWave.zip a repoban"; exit 1; fi
+          echo "SRC=$(dirname "$F")" >> "$GITHUB_ENV"
+      - name: Konfiguralas
+        shell: bash
+        run: cmake -S "$SRC" -B build -A x64
+      - name: Forditas
+        run: cmake --build build --config Release --target BlantoWave_VST3 BlantoWave_Standalone --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlantoWave-Windows
+          path: |
+            build/BlantoWave_artefacts/Release/VST3
+            build/BlantoWave_artefacts/Release/Standalone
