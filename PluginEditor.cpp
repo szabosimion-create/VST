@@ -1,5 +1,5 @@
 #include "PluginEditor.h"
-#include <BinaryData.h>
+
 
 static const Theme kThemes[] = {
     { "Paper",    0xffefebe2, 0xff1c1a17, 0xff7d776c, 0xffcfc9bc },
