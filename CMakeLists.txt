@@ -22,13 +22,13 @@ juce_add_plugin(BlantoWave
   NEEDS_MIDI_INPUT TRUE
   VST3_CATEGORIES Instrument Synth)
 
-juce_add_binary_data(BlantoAssets SOURCES Assets/Serif.ttf Assets/SerifItalic.ttf Assets/Mono.ttf Assets/MonoMedium.ttf)
-set_target_properties(BlantoAssets PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
+# juce_add_binary_data(BlantoAssets SOURCES Assets/Serif.ttf Assets/SerifItalic.ttf Assets/Mono.ttf Assets/MonoMedium.ttf)
+# set_target_properties(BlantoAssets PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
 set(SRC PluginProcessor.cpp PluginEditor.cpp)
 target_sources(BlantoWave PRIVATE ${SRC})
 target_compile_definitions(BlantoWave PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
-target_link_libraries(BlantoWave PRIVATE BlantoAssets juce::juce_audio_utils juce::juce_dsp
+target_link_libraries(BlantoWave PRIVATE juce::juce_audio_utils juce::juce_dsp
   PUBLIC juce::juce_recommended_config_flags)
 
 option(BUILD_TESTS "offline test" OFF)
