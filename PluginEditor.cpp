@@ -34,10 +34,9 @@ void UiSettings::save() const
 
 FlatLook::FlatLook()
 {
-    serif   = juce::Typeface::createSystemTypefaceFor (BinaryData::Serif_ttf, BinaryData::Serif_ttfSize);
-    italic  = juce::Typeface::createSystemTypefaceFor (BinaryData::SerifItalic_ttf, BinaryData::SerifItalic_ttfSize);
-    mono    = juce::Typeface::createSystemTypefaceFor (BinaryData::Mono_ttf, BinaryData::Mono_ttfSize);
-   // monoMed = juce::Typeface::createSystemTypefaceFor (BinaryData::MonoMedium_ttf, BinaryData::MonoMedium_ttfSize);
+    serif  = nullptr;
+    italic = nullptr;
+    mono   = nullptr;
 }
 void FlatLook::apply (const UiSettings& s)
 {
